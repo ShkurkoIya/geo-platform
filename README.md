@@ -1,4 +1,3 @@
-cat << 'EOF' > README.md
 # geo-platform
 
 Modular Rust workspace for streaming Cloud-Optimized GeoTIFF (COG) ingestion, zero-copy raster caching, and geospatial anomaly analytics.
