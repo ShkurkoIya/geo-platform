@@ -1,0 +1,29 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Секреты и локальные конфиги
+.env
+.env.*
+!.env.example
+
+# Тяжёлые геоданные, кэши и база
+.cache/
+pgdata/
+output/
+data/*.tif
+data/*.tiff
+data/*.kmz
+data/*.gpkg
+data/*.shp
+data/*.shx
+data/*.dbf
+data/*.cpg
+data/*.prj
+
+# Python / IDE
+.venv/
+__pycache__/
+.idea/
+.vscode/
+.DS_Store

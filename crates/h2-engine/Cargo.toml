@@ -1,0 +1,20 @@
+[package]
+name = "h2-engine"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = []
+cli = ["dep:clap", "dep:anyhow"]
+
+[dependencies]
+cloud-providers = { path = "../cloud-providers" }
+raster-io = { path = "../raster-io" }
+geo-core = { path = "../geo-core" }
+geo-db = { path = "../geo-db" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+clap = { workspace = true, optional = true }
+anyhow = { workspace = true, optional = true }

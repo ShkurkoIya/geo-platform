@@ -1,0 +1,13 @@
+[package]
+name = "geo-cli"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+h2-engine = { path = "../../crates/h2-engine", features = ["cli"] }
+tokio.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+dotenvy.workspace = true

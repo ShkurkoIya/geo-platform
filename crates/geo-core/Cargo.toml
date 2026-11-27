@@ -1,0 +1,20 @@
+[package]
+name = "geo-core"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+proj4rs.workspace = true
+geo-types.workspace = true
+serde.workspace = true
+rkyv.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+
+[[bench]]
+name = "grid_resample"
+harness = false
+
