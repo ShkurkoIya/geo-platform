@@ -12,3 +12,15 @@ tracing.workspace = true
 rkyv.workspace = true
 memmap2.workspace = true
 tiff.workspace = true
+async-tiff.workspace = true
+async-trait.workspace = true
+bytes.workspace = true
+futures.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+tempfile = "3.15"
+
+[[bench]]
+name = "cache_zero_copy"
+harness = false

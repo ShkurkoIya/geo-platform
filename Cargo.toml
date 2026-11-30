@@ -16,6 +16,10 @@ tokio = { version = "1.43", features = ["full"] }
 reqwest = { version = "0.12", features = ["json", "rustls-tls", "stream"] }
 tower = { version = "0.5", features = ["util"] }
 tower-http = { version = "0.6", features = ["cors", "trace"] }
+async-tiff = { version = "0.4.0" }
+async-trait = "0.1.92"
+bytes = "1.9"
+futures = "0.3.34"
 
 # WEB-Server & CLI
 axum = { version = "0.8", features = ["macros"] }
