@@ -5,6 +5,9 @@ pub enum RasterIoError {
     #[error("HTTP request error: {0}")]
     Http(#[from] reqwest::Error),
 
+    #[error("HTTP middleware error: {0}")]
+    Middleware(#[from] reqwest_middleware::Error),
+
     #[error("Error decoding COG/TIFF: {0}")]
     Tiff(#[from] async_tiff::error::AsyncTiffError),
 

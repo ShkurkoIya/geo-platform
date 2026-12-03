@@ -7,19 +7,22 @@ members = [
 
 [workspace.package]
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 authors = ["Ilya"]
 
 [workspace.dependencies]
 # Async and network
 tokio = { version = "1.43", features = ["full"] }
-reqwest = { version = "0.12", features = ["json", "rustls-tls", "stream"] }
+reqwest = { version = "0.13.5", features = ["json", "stream"] }
 tower = { version = "0.5", features = ["util"] }
-tower-http = { version = "0.6", features = ["cors", "trace"] }
+tower-http = { version = "0.7.1", features = ["cors", "trace"] }
 async-tiff = { version = "0.4.0" }
 async-trait = "0.1.92"
 bytes = "1.9"
 futures = "0.3.34"
+http = "1.5.0"
+reqwest-middleware = { version = "0.5.2", features = ["json"]}
+oxigeo-stac = "0.2.4"
 
 # WEB-Server & CLI
 axum = { version = "0.8", features = ["macros"] }
@@ -31,24 +34,25 @@ anyhow = "1.0"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
 dotenvy = "0.15"
-config = "0.15"
 
 # Serialization and Zero-Copy cache
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
-toml = "0.8"
 rkyv = { version = "0.8", features = ["bytecheck"] }
 memmap2 = "0.9"
 
 # DB (PostgreSQL + PostGIS)
-sqlx = { version = "0.8", features = ["runtime-tokio", "tls-rustls", "postgres", "chrono", "uuid", "json", "migrate"] }
+sqlx = { version = "0.9.1", features = ["runtime-tokio", "tls-rustls", "postgres", "chrono", "uuid", "json", "migrate"] }
 chrono = { version = "0.4", features = ["serde"] }
 uuid = { version = "1.11", features = ["v4", "serde"] }
 
 # Geoinformatics and rasters 
-proj4rs = "0.1"
-tiff = "0.9"
+proj4rs = "0.3.1"
+tiff = "0.11.3"
 geo-types = "0.7"
 
+# Testing
+wiremock = "0.6.5"
+
 # Benchmarking
-criterion = { version = "0.5", features = ["html_reports"] }
+criterion = { version = "0.8.2", features = ["html_reports"] }

@@ -6,6 +6,7 @@ edition.workspace = true
 [dependencies]
 tokio.workspace = true
 reqwest.workspace = true
+reqwest-middleware.workspace = true
 serde.workspace = true
 thiserror.workspace = true
 tracing.workspace = true

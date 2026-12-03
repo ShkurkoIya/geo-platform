@@ -1,20 +1,21 @@
 use crate::error::{RasterIoError, RasterResult};
+use async_tiff::TIFF;
 use async_tiff::decoder::DecoderRegistry;
 use async_tiff::error::{AsyncTiffError, AsyncTiffResult};
-use async_tiff::metadata::cache::ReadaheadMetadataCache;
 use async_tiff::metadata::TiffMetadataReader;
+use async_tiff::metadata::cache::ReadaheadMetadataCache;
 use async_tiff::reader::AsyncFileReader;
-use async_tiff::TIFF;
 use async_trait::async_trait;
 use bytes::Bytes;
 use futures::future::try_join_all;
+use reqwest_middleware::ClientWithMiddleware as Client;
 use std::future::Future;
 use std::ops::Range;
 use std::sync::Arc;
 
 #[derive(Clone, Debug)]
 struct ReqwestRangeReader {
-    client: reqwest::Client,
+    client: Client,
     url: String,
 }
 
@@ -47,7 +48,7 @@ pub struct RemoteCog {
 }
 
 impl RemoteCog {
-    pub async fn open(http: &reqwest::Client, signed_url: &str) -> RasterResult<Self> {
+    pub async fn open(http: &Client, signed_url: &str) -> RasterResult<Self> {
         let reader: Arc<dyn AsyncFileReader> = Arc::new(ReqwestRangeReader {
             client: http.clone(),
             url: signed_url.to_string(),
@@ -210,4 +211,3 @@ impl RemoteCog {
             .await
     }
 }
-
