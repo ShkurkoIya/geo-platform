@@ -6,7 +6,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     tracing_subscriber::fmt::init();
 
     // Public AWS Earth Search requires zero auth middlewares
-    let http = GeoClientBuilder::new().build();
+    let http = GeoClientBuilder::new().build()?;
     let stac = StacCatalogClient::aws_earth_search(http.clone());
 
     let query = StacSearchQuery {

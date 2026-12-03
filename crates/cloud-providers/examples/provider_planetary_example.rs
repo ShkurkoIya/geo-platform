@@ -7,7 +7,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let http = GeoClientBuilder::new()
         .with_auth(SatCloudAuth::PlanetaryComputer)
-        .build();
+        .build()?;
     let stac = StacCatalogClient::planetary_computer(http.clone());
 
     let query = StacSearchQuery {
@@ -28,4 +28,3 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     Ok(())
 }
-

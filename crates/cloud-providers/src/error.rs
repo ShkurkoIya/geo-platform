@@ -2,6 +2,9 @@ use thiserror::Error;
 
 #[derive(Error, Debug)]
 pub enum CloudProviderError {
+    #[error("Failed to build HTTP client: {0}")]
+    ClientBuild(#[source] reqwest::Error),
+
     #[error("HTTP middleware request failed: {0}")]
     Middleware(#[from] reqwest_middleware::Error),
 

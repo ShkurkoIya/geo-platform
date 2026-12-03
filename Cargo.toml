@@ -22,6 +22,7 @@ bytes = "1.9"
 futures = "0.3.34"
 http = "1.5.0"
 reqwest-middleware = { version = "0.5.2", features = ["json"]}
+reqwest-retry = "0.9.1"
 oxigeo-stac = "0.2.4"
 
 # WEB-Server & CLI

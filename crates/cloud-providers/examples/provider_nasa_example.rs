@@ -10,7 +10,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let http = GeoClientBuilder::new()
         .with_auth(SatCloudAuth::NasaEarthdata(token))
-        .build();
+        .build()?;
 
     let nasa_stac = StacCatalogClient::nasa_earthdata_cmr(http.clone());
 
